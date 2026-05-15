@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE TREND – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Login ────────────────────────────────────────────────────── -->
+<div id="loginScreen" class="admin-login">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">BE TREND</div>
+    <div class="admin-login-sub">Pannello Admin</div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="loginPwd" type="password" placeholder="••••••••••"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Accedi</button>
+    <div class="admin-login-error" id="loginErr"></div>
+    <div style="margin-top:1.5rem;">
+      <a href="index.html" class="btn btn-ghost btn-sm" style="width:100%;">← Torna al sito</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Admin panel ──────────────────────────────────────────────── -->
+<div id="adminPanel" class="admin-wrap" style="display:none;">
+  <header class="admin-header">
+    <div class="admin-logo">
+      BE TREND <span>Admin Panel</span>
+    </div>
+    <div style="display:flex;gap:.6rem;align-items:center;">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Sito</a>
+      <button class="btn btn-outline btn-sm" onclick="doLogout()">Esci</button>
+    </div>
+  </header>
+  <nav class="admin-tabs">
+    <button class="admin-tab active" data-tab="bookings"  onclick="switchTab('bookings')">Prenotazioni</button>
+    <button class="admin-tab"        data-tab="barbers"   onclick="switchTab('barbers')">Barbieri</button>
+    <button class="admin-tab"        data-tab="services"  onclick="switchTab('services')">Servizi</button>
+  </nav>
+  <div class="admin-content" id="adminContent"></div>
+</div>
+
+<!-- ── Toast ────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

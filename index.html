@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE TREND HairDesign – Prenota Online</title>
+  <meta name="description" content="BE TREND HairDesign – Via Cosenza 40, Gravina in P.(BA). Prenota il tuo taglio online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-logo">
+    <span class="logo-main">BE TREND</span>
+    <span class="logo-sub">HairDesign</span>
+  </div>
+  <div class="header-actions">
+    <a href="admin.html" class="btn btn-ghost btn-sm" style="font-size:.78rem;">Admin</a>
+    <button class="btn btn-primary btn-sm header-cta" onclick="openBooking()">
+      <span>Prenota</span> Ora
+    </button>
+  </div>
+</header>
+
+<!-- ── Hero ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Gravina in P. (BA) · Est. 2025</p>
+    <h1 class="brand-title">BE<br>TREND</h1>
+    <div class="brand-sub">HairDesign</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Il futuro dello stile. Taglio, cura e identità per chi non si accontenta.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="openBooking()">Prenota il tuo appuntamento</button>
+      <a href="#servizi" class="btn btn-outline">Scopri i servizi</a>
+    </div>
+    <p class="hero-address">📍 Via Cosenza 40, Gravina in Puglia (BA)</p>
+  </div>
+</section>
+
+<!-- ── Services ────────────────────────────────────────────────── -->
+<section id="servizi" style="background:var(--s1); padding:5rem 0;">
+  <div class="section">
+    <p class="section-label">I nostri servizi</p>
+    <h2 class="section-title">Prezzi &amp; Servizi</h2>
+    <div class="section-line"></div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ── Info ────────────────────────────────────────────────────── -->
+<section style="padding:5rem 0;">
+  <div class="section">
+    <p class="section-label">Dove siamo</p>
+    <h2 class="section-title">Informazioni</h2>
+    <div class="section-line"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-label">Indirizzo</div>
+        <div class="info-value">Via Cosenza 40<span>Gravina in Puglia (BA)</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div class="info-label">Orari</div>
+        <div class="info-value">Lun – Sab<span>09:00 – 19:00</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📱</div>
+        <div class="info-label">Seguici</div>
+        <div class="info-value">@betrend.2025<span>Instagram · Facebook</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">✂️</div>
+        <div class="info-label">Il salone</div>
+        <div class="info-value">BE TREND<span>HairDesign &amp; Barber</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer class="footer" style="max-width:100%;padding:2rem 2rem;">
+  <span class="footer-brand">BE TREND</span>
+  <span>© 2025 BE TREND HairDesign · Via Cosenza 40, Gravina in P. (BA)</span>
+</footer>
+
+<!-- ── Booking Modal ────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;">Nuova Prenotazione</div>
+        <div style="font-size:.72rem;color:var(--dim);margin-top:.1rem;" id="modalSubtitle">Scegli il barbiere per iniziare</div>
+      </div>
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Steps rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── Scripts ──────────────────────────────────────────────────── -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
