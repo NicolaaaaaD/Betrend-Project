@@ -88,6 +88,28 @@ function isSlotAvailable(barberId, date, time) {
   return !getBookingsForDate(date, barberId).some(b => b.time === time);
 }
 
+// ── Chiusure ──────────────────────────────────────────────────────
+function getClosedDates() {
+  try { const s = localStorage.getItem('bt_closed'); return s ? JSON.parse(s) : []; }
+  catch { return []; }
+}
+function saveClosedDates(dates) { localStorage.setItem('bt_closed', JSON.stringify(dates)); }
+
+function addClosedDate(date, reason = '') {
+  const dates = getClosedDates();
+  if (dates.find(d => d.date === date)) return false;
+  dates.push({ date, reason: reason.trim(), addedAt: new Date().toISOString() });
+  dates.sort((a, b) => a.date.localeCompare(b.date));
+  saveClosedDates(dates);
+  return true;
+}
+function removeClosedDate(date) {
+  saveClosedDates(getClosedDates().filter(d => d.date !== date));
+}
+function isDateClosed(date) {
+  return getClosedDates().some(d => d.date === date);
+}
+
 // ── Date helpers ──────────────────────────────────────────────────
 function formatDate(dateStr) {
   const [y, m, d] = dateStr.split('-');

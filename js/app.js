@@ -184,17 +184,20 @@ function buildCalendar() {
     const date = new Date(y, m, d);
     const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const dow = date.getDay();
-    const isPast = date < today;
-    const works  = barber && barber.days.includes(dow);
-    const isToday = date.getTime() === today.getTime();
-    const isSel   = dateStr === state.date;
+    const isPast   = date < today;
+    const works    = barber && barber.days.includes(dow);
+    const isClosed = !isPast && works && isDateClosed(dateStr);
+    const isToday  = date.getTime() === today.getTime();
+    const isSel    = dateStr === state.date;
 
     let cls = 'cal-day';
-    if (isSel)        cls += ' selected';
-    else if (isPast || !works) cls += isPast ? ' past' : ' closed';
-    else              cls += ' available' + (isToday ? ' today' : '');
+    if (isSel)               cls += ' selected';
+    else if (isPast)         cls += ' past';
+    else if (!works)         cls += ' closed';
+    else if (isClosed)       cls += ' blocked';
+    else                     cls += ' available' + (isToday ? ' today' : '');
 
-    const onClick = (!isPast && works) ? `onclick="selectDate('${dateStr}')"` : '';
+    const onClick = (!isPast && works && !isClosed) ? `onclick="selectDate('${dateStr}')"` : '';
     cells += `<div class="${cls}" ${onClick}>${d}</div>`;
   }
 
@@ -215,6 +218,15 @@ function buildSlots() {
   const barber  = getBarbers().find(b => b.id === state.barberId);
   const service = getServices().find(s => s.id === state.serviceId);
   if (!barber || !service || !state.date) return '';
+
+  if (isDateClosed(state.date)) {
+    const reason = getClosedDates().find(d => d.date === state.date)?.reason;
+    return `<div style="margin-top:1rem;padding:1rem;background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.25);border-radius:var(--radius);color:var(--error);font-size:.88rem;">
+      🚫 <strong>Non disponibile</strong>${reason ? ` · ${reason}` : ''}<br>
+      <span style="color:var(--muted);font-size:.8rem;">Scegli un'altra data.</span>
+    </div>`;
+  }
+
   const slots = generateTimeSlots(barber, state.date, service.duration);
   if (!slots.length) return `<p style="color:var(--dim);font-size:.85rem;margin-top:1rem;">Nessuno slot disponibile per questa data.</p>`;
   const btns = slots.map(sl => `
@@ -228,6 +240,7 @@ function buildSlots() {
 function attachCalendarAndSlotEvents() {}
 
 function selectDate(dateStr) {
+  if (isDateClosed(dateStr)) return;
   state.date = dateStr; state.time = null;
   document.getElementById('calendarContainer').innerHTML = buildCalendar();
   document.getElementById('slotsContainer').innerHTML = buildSlots();

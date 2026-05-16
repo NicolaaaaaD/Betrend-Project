@@ -237,6 +237,7 @@ h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; }
 }
 .cal-day.empty  { }
 .cal-day.past,.cal-day.closed { color:var(--muted); }
+.cal-day.blocked { color:var(--error); opacity:.55; text-decoration:line-through; cursor:not-allowed; }
 .cal-day.today  { color:var(--white); font-weight:600; }
 .cal-day.available { color:var(--white); cursor:pointer; }
 .cal-day.available:hover { background:var(--gold-dim); color:var(--gold); }
@@ -430,6 +431,16 @@ h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; }
   .slots-grid { grid-template-columns:repeat(3,1fr); }
   .pick-grid  { grid-template-columns:1fr 1fr; }
 }
+
+/* ── Closure cards ─────────────────────────────────────────────── */
+.closure-card {
+  background:var(--s2); border:1px solid var(--border); border-radius:var(--radius);
+  padding:.9rem 1.2rem; display:flex; align-items:center; gap:1rem;
+}
+.closure-date  { font-weight:700; font-size:.95rem; white-space:nowrap; }
+.closure-reason { font-size:.82rem; color:var(--dim); flex:1; }
+.closure-badge { padding:.2rem .7rem; border-radius:20px; font-size:.7rem; font-weight:600;
+  background:rgba(224,85,85,.12); color:var(--error); border:1px solid rgba(224,85,85,.25); white-space:nowrap; }
 
 /* ── Loading spinner ───────────────────────────────────────────── */
 .spinner {

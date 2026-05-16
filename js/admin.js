@@ -35,7 +35,7 @@ function switchTab(tab) {
   document.querySelectorAll('.admin-tab').forEach(t => {
     t.classList.toggle('active', t.dataset.tab === tab);
   });
-  const renders = { bookings: renderBookingsTab, barbers: renderBarbersTab, services: renderServicesTab };
+  const renders = { bookings: renderBookingsTab, barbers: renderBarbersTab, services: renderServicesTab, closures: renderClosuresTab };
   renders[tab]();
 }
 
@@ -412,6 +412,85 @@ function deleteService(id) {
   saveServices(getServices().filter(s => s.id !== id));
   renderServicesTab();
   showToast('Servizio eliminato.', 'success');
+}
+
+// ── Closures tab ───────────────────────────────────────────────
+function renderClosuresTab() {
+  const closed = getClosedDates();
+  const today  = todayStr();
+  const upcoming = closed.filter(d => d.date >= today);
+  const past     = closed.filter(d => d.date < today);
+
+  document.getElementById('adminContent').innerHTML = `
+    <div class="mgmt-header">
+      <h2 style="font-size:1.3rem;">Gestione Chiusure</h2>
+    </div>
+
+    <!-- Add closure form -->
+    <div class="inline-form" style="margin-bottom:1.5rem;">
+      <div style="font-size:.8rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;">
+        Blocca una data
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Data da bloccare</label>
+          <input class="form-input" id="cl-date" type="date" min="${today}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Motivo (opzionale)</label>
+          <input class="form-input" id="cl-reason" type="text" placeholder="es. Ferie estive, Festività…"
+                 onkeydown="if(event.key==='Enter') addClosure()">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="addClosure()">+ Blocca data</button>
+    </div>
+
+    <!-- Upcoming closures -->
+    <div style="font-size:.78rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;">
+      Date bloccate${upcoming.length ? ` (${upcoming.length})` : ''}
+    </div>
+    <div class="mgmt-list" style="margin-bottom:1.5rem;">
+      ${upcoming.length
+        ? upcoming.map(c => renderClosureCard(c)).join('')
+        : `<div class="empty-state" style="padding:1.5rem;"><p>Nessuna chiusura programmata.</p></div>`}
+    </div>
+
+    ${past.length ? `
+    <div style="font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;">
+      Passate (${past.length})
+    </div>
+    <div class="mgmt-list">
+      ${past.map(c => renderClosureCard(c, true)).join('')}
+    </div>` : ''}`;
+}
+
+function renderClosureCard(c, isPast = false) {
+  return `
+    <div class="closure-card" style="${isPast ? 'opacity:.5;' : ''}">
+      <div>
+        <div class="closure-date">${formatDateLong(c.date)}</div>
+        ${c.reason ? `<div class="closure-reason">${c.reason}</div>` : ''}
+      </div>
+      <span class="closure-badge">${isPast ? 'Passata' : 'Bloccata'}</span>
+      <button class="btn btn-sm btn-danger" onclick="doRemoveClosure('${c.date}')">Sblocca</button>
+    </div>`;
+}
+
+function addClosure() {
+  const date   = document.getElementById('cl-date').value;
+  const reason = document.getElementById('cl-reason').value;
+  if (!date) { showToast('Seleziona una data.', 'error'); return; }
+  if (!addClosedDate(date, reason)) {
+    showToast('Questa data è già bloccata.', 'error'); return;
+  }
+  showToast(`${formatDate(date)} bloccata.`, 'success');
+  renderClosuresTab();
+}
+
+function doRemoveClosure(date) {
+  removeClosedDate(date);
+  showToast(`${formatDate(date)} sbloccata.`, 'success');
+  renderClosuresTab();
 }
 
 // ── Toast ──────────────────────────────────────────────────────
